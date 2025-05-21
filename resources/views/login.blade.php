@@ -6,7 +6,7 @@
     @vite('resources/css/app.css')
     @vite('resources/js/logo.js')
 
-    <title>Document</title>
+    <title>Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
         @layer utilities {
@@ -38,9 +38,9 @@
             <img id="vite-logo" alt="Logo" class="w-[40px] h-[40px] rounded-[10px]">
             <h1 class="text-2xl ml-2">Estoques Parceiros Andermatt</h1>
         </div>
-        <label for="login" class="text-2xl">CNPJ</label>
+        <label for="login" class="text-[15px] mt-[10px]">Login</label>
         <input type="text" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2 border-gray-500 border-[2px]">
-        <label for="login" class="mt-[10px] text-2xl">Senha</label>
+        <label for="login" class="mt-[10px] text-[15px]">Senha</label>
         <input type="" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2  border-gray-500 border-[2px]">
         <div class="flex justify-center mt-10">
             <button type="submit" class="bg-[#003838] h-[40px] w-[90px] mt-[10px] rounded-[10px] text-white shadow-md shadow-[#001d1a]">Entrar
