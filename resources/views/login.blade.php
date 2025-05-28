@@ -43,9 +43,10 @@
         <label for="login" class="mt-[10px] text-[15px]">Senha</label>
         <input type="" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2  border-gray-500 border-[2px]">
         <div class="flex justify-center mt-10">
-            <button type="submit" class="bg-[#003838] h-[40px] w-[90px] mt-[10px] rounded-[10px] text-white shadow-md shadow-[#001d1a]">Entrar
-            </button>
+            <button type="submit" class="bg-[#003838] h-[40px] w-[90px] mt-[10px] rounded-[10px] text-white shadow-md shadow-[#001d1a]">Entrar</button>
         </div>
+        <div class="flex justify-center mt-[5px]"><p>Não tem conta? <a>Registrar</a></p></div>
+
     </div>
 </form>
 </body>
