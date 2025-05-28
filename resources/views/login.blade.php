@@ -38,8 +38,8 @@
             <img id="vite-logo" alt="Logo" class="w-[40px] h-[40px] rounded-[10px]">
             <h1 class="text-2xl ml-2">Estoques Parceiros Andermatt</h1>
         </div>
-        <label for="login" class="text-2xl">CNPJ</label>
-        <input type="text" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2 border-gray-500 border-[2px]">
+        <label for="login" class="text-[15px]">Login</label>
+        <input type="email" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2 border-gray-500 border-[2px]">
         <label for="login" class="mt-[10px] text-2xl">Senha</label>
         <input type="" class="bg-gray-100 rounded-[10px] mt-2 h-[35px] pl-2  border-gray-500 border-[2px]">
         <div class="flex justify-center mt-10">
