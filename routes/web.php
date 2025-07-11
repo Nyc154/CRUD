@@ -1,22 +1,24 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 
-Route::get('/', function () {
-    return view('login');
+Route::controller(LoginController::class)->group(function () {
+    Route::get('/login', 'index')->name('login');
+    Route::post('/login', 'auth')->name('login.auth');
+    Route::get('/logout', 'logout')->name('login.logout');
 });
 
-Route::get('/login', [AuthController::class, 'index'])->name('login');
-
-Route::post('/login', [AuthController::class, 'loginAttempt'])->name('auth');
-
-Route::get('/register', [RegisterController::class, 'index'])->name('register');
-
-Route::post('/register', [RegisterController::class, 'RegisterAttempt'])->name('auth');
+Route::controller(RegisterController::class)->group(function () {
+    Route::get('/register', 'create')->name('register.create');
+    Route::post('/register', 'store')->name('register.store');
+});
 
 
-Route::get('/home', function (){
-    return view('home');
+Route::middleware('auth')->group(function () {
+
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+
 });
