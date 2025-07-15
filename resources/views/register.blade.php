@@ -1,10 +1,10 @@
-{{-- Usa o layout de autenticação que criamos anteriormente --}}
+
 @extends('layouts.auth')
 
-{{-- Define o título para a aba do navegador --}}
+
 @section('title', 'Registro')
 
-{{-- Todo o conteúdo específico da página de registro vai aqui dentro --}}
+
 @section('content')
 
     @if(auth()->check())
