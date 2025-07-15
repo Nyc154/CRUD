@@ -13,8 +13,9 @@
 
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="bg-gray-100">
+<body class="bg-gray-100 flex flex-col min-h-screen">
 
 
 <header class="bg-[#003838] shadow-md">
@@ -27,7 +28,7 @@
 
         <div class="flex items-center space-x-4">
             <a href="{{ route('home') }}" class="text-gray-200 hover:text-white">Início</a>
-            <a href="#" class="text-gray-200 hover:text-white">Funcionários</a>
+            <a href="{{route('employees.index')}}" class="text-gray-200 hover:text-white">Funcionários</a>
             <a href="#" class="text-gray-200 hover:text-white">Relatórios</a>
 
             <div class="text-white">
@@ -38,7 +39,7 @@
     </nav>
 </header>
 
-<main class="container mx-auto p-4 mt-4">
+<main class="flex-grow flex items-center justify-center p-4">
     @yield('content')
 </main>
 

@@ -1,31 +1,35 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CltEmployeeController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PjEmployeeController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
-// Login
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'index')->name('login');
     Route::post('/login', 'auth')->name('login.auth');
     Route::get('/logout', 'logout')->name('login.logout');
 });
 
-// cadastro
 Route::controller(RegisterController::class)->group(function () {
     Route::get('/register', 'create')->name('register.create');
     Route::post('/register', 'store')->name('register.store');
 });
 
-// auth
 Route::middleware(['auth'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/colaboradores', [EmployeeController::class, 'index'])->name('employees.index');
+    Route::get('/colaboradores/registrar', [EmployeeController::class, 'create'])->name('employees.create');
+    Route::post('/colaboradores/clt', [CltEmployeeController::class, 'store'])->name('employees.store_clt');
+    Route::post('/colaboradores/pj', [PjEmployeeController::class, 'store'])->name('employees.store_pj');
+    Route::get('/colaboradores/pj/{pjEmployee}/editar', [PjEmployeeController::class, 'edit'])->name('pj_employees.edit');
+    Route::get('/colaboradores/clt/{cltEmployee}/editar', [CltEmployeeController::class, 'edit'])->name('clt_employees.edit');
 });
 
-// adm
 Route::middleware(['can:is-admin'])->group(function () {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.dashboard');
 });
-
