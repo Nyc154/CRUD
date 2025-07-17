@@ -18,9 +18,20 @@
                 <h1 class="text-3xl font-bold text-gray-800 mb-4 md:mb-0">
                     Lista de Colaboradores
                 </h1>
-                <a href="{{ route('employees.create') }}" class="inline-flex items-center px-5 py-2 bg-emerald-600 text-white font-semibold rounded-lg shadow-md hover:bg-emerald-700 transition-colors duration-300">
-                    Adicionar Novo
-                </a>
+
+                <div class="flex items-center space-x-2">
+                    <a href="{{ route('employees.export_clt') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg shadow-sm hover:bg-gray-50">
+                        Exportar CLT
+                    </a>
+
+                    <a href="{{ route('employees.export_pj') }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-lg shadow-sm hover:bg-gray-50">
+                        Exportar PJ
+                    </a>
+
+                    <a href="{{ route('employees.create') }}" class="inline-flex items-center px-5 py-2 bg-emerald-600 text-white font-semibold rounded-lg shadow-md hover:bg-emerald-700">
+                        Adicionar Novo
+                    </a>
+                </div>
             </div>
 
             <div class="overflow-x-auto">

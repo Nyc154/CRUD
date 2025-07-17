@@ -28,6 +28,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/colaboradores/pj', [PjEmployeeController::class, 'store'])->name('employees.store_pj');
     Route::get('/colaboradores/pj/{pjEmployee}/editar', [PjEmployeeController::class, 'edit'])->name('pj_employees.edit');
     Route::get('/colaboradores/clt/{cltEmployee}/editar', [CltEmployeeController::class, 'edit'])->name('clt_employees.edit');
+    Route::get('/colaboradores/exportar/clt', [EmployeeController::class, 'exportClt'])->name('employees.export_clt');
+    Route::get('/colaboradores/exportar/pj', [EmployeeController::class, 'exportPj'])->name('employees.export_pj');
 });
 
 Route::middleware(['can:is-admin'])->group(function () {

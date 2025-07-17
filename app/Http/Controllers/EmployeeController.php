@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\CltEmployee;
 use App\Models\PjEmployee;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\CltEmployeesExport;
+use App\Exports\PjEmployeesExport;
 
 class EmployeeController extends Controller
 {
@@ -34,5 +37,18 @@ class EmployeeController extends Controller
         $colaboradores = $clt_employees->concat($pj_employees)->sortByDesc('created_at');
 
         return view('employees.index', compact('colaboradores'));
+    }
+
+    public function exportClt()
+    {
+        return Excel::download(new CltEmployeesExport, 'funcionarios_clt.xlsx');
+    }
+
+    /**
+     * Inicia o download de uma planilha com os prestadores PJ.
+     */
+    public function exportPj()
+    {
+        return Excel::download(new PjEmployeesExport, 'prestadores_pj.xlsx');
     }
 }
