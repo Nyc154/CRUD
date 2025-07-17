@@ -22,6 +22,16 @@
         <div x-show="tipo === 'clt'" x-transition>
             <form action="{{ route('employees.store_clt') }}" method="POST">
                 @csrf
+                @if ($errors->any())
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-md" role="alert">
+                        <p class="font-bold">Ocorreram alguns erros:</p>
+                        <ul class="mt-2 list-disc list-inside">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <input type="hidden" name="tipo" value="clt">
                 <h3 class="text-xl font-semibold mb-4 text-emerald-700">Dados do Funcionário (CLT)</h3>
 

@@ -72,13 +72,24 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                 @if($colaborador->tipo == 'CLT')
+
+                                    <a href="{{route('clt_employees.show', $colaborador->id)}}" class="text-emerald-600 hover:text-emerald-900 mr-5">
+                                        Exibir
+                                    </a>
+
                                     <a href="{{ route('clt_employees.edit', $colaborador->id) }}" class="text-indigo-600 hover:text-indigo-900">
                                         Editar
                                     </a>
+
                                 @else
+                                    <a href="{{route('pj_employees.show', $colaborador->id)}}" class="text-emerald-600 hover:text-emerald-900 mr-5">
+                                        Exibir
+                                    </a>
+
                                     <a href="{{ route('pj_employees.edit', $colaborador->id) }}" class="text-indigo-600 hover:text-indigo-900">
                                         Editar
                                     </a>
+
                                 @endif
                             </td>
                         </tr>

@@ -29,7 +29,6 @@
         <div class="flex items-center space-x-4">
             <a href="{{ route('home') }}" class="text-gray-200 hover:text-white">Início</a>
             <a href="{{route('employees.index')}}" class="text-gray-200 hover:text-white">Funcionários</a>
-            <a href="#" class="text-gray-200 hover:text-white">Relatórios</a>
 
             <div class="text-white">
                 <span>Olá, {{ auth()->user()->name }}</span>

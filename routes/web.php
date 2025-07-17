@@ -30,6 +30,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/colaboradores/clt/{cltEmployee}/editar', [CltEmployeeController::class, 'edit'])->name('clt_employees.edit');
     Route::get('/colaboradores/exportar/clt', [EmployeeController::class, 'exportClt'])->name('employees.export_clt');
     Route::get('/colaboradores/exportar/pj', [EmployeeController::class, 'exportPj'])->name('employees.export_pj');
+    Route::patch('/colaboradores/clt/{cltEmployee}', [CltEmployeeController::class, 'update'])->name('clt_employees.update');
+    Route::patch('/colaboradores/pj/{pjEmployee}', [PjEmployeeController::class, 'update'])->name('pj_employees.update');
+    Route::get('/colaboradores/vizualizar/pj/{pjEmployee}', [PjEmployeeController::class, 'show'])->name('pj_employees.show');
+    Route::get('/colaboradores/visualizar/clt/{cltEmployee}', [CltEmployeeController::class, 'show'])->name('clt_employees.show');
 });
 
 Route::middleware(['can:is-admin'])->group(function () {

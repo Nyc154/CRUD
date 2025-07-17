@@ -11,9 +11,6 @@ use App\Exports\PjEmployeesExport;
 
 class EmployeeController extends Controller
 {
-    /**
-     * Mostra o formulário para criar um novo colaborador (com o seletor CLT/PJ).
-     */
     public function create()
     {
         return view('employees.create');
@@ -44,9 +41,7 @@ class EmployeeController extends Controller
         return Excel::download(new CltEmployeesExport, 'funcionarios_clt.xlsx');
     }
 
-    /**
-     * Inicia o download de uma planilha com os prestadores PJ.
-     */
+
     public function exportPj()
     {
         return Excel::download(new PjEmployeesExport, 'prestadores_pj.xlsx');

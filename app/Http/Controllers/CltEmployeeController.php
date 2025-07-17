@@ -8,9 +8,6 @@ use Illuminate\Validation\Rule;
 
 class CltEmployeeController extends Controller
 {
-    /**
-     * Salva um novo funcionário CLT no banco de dados.
-     */
     public function store(Request $request)
     {
         $validatedData = $request->validate([
@@ -28,19 +25,12 @@ class CltEmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Funcionário CLT cadastrado com sucesso!');
     }
 
-    /**
-     * Mostra o formulário para editar um funcionário CLT existente.
-     */
     public function edit(CltEmployee $cltEmployee)
     {
-        // O Laravel já encontra o funcionário pelo ID na URL (Route Model Binding).
-        // Agora, retornamos uma view de edição, passando os dados do funcionário.
+
         return view('employees.edit_clt', compact('cltEmployee'));
     }
 
-    /**
-     * Atualiza um funcionário CLT existente no banco de dados.
-     */
     public function update(Request $request, CltEmployee $cltEmployee)
     {
         $validatedData = $request->validate([
@@ -56,5 +46,9 @@ class CltEmployeeController extends Controller
         $cltEmployee->update($validatedData);
 
         return redirect()->route('employees.index')->with('success', 'Funcionário CLT atualizado com sucesso!');
+    }
+
+    public function show(CltEmployee $cltEmployee){
+        return view('employees.infos_clt', compact('cltEmployee'));
     }
 }

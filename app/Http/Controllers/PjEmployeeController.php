@@ -46,4 +46,8 @@ class PjEmployeeController extends Controller
 
         return redirect()->route('employees.index')->with('success', 'Prestador PJ atualizado com sucesso!');
     }
+
+    public function show(PjEmployee $pjEmployee){
+        return view('employees.infos_pj', compact('pjEmployee'));
+    }
 }
