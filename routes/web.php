@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CltEmployeeController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
@@ -34,6 +35,9 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/colaboradores/pj/{pjEmployee}', [PjEmployeeController::class, 'update'])->name('pj_employees.update');
     Route::get('/colaboradores/vizualizar/pj/{pjEmployee}', [PjEmployeeController::class, 'show'])->name('pj_employees.show');
     Route::get('/colaboradores/visualizar/clt/{cltEmployee}', [CltEmployeeController::class, 'show'])->name('clt_employees.show');
+    Route::post('/colaboradores/clt/{cltEmployee}/documentos', [DocumentController::class, 'storeClt'])->name('clt_employees.documents.store');
+    Route::post('/colaboradores/pj/{pjEmployee}/documentos', [DocumentController::class, 'storePj'])->name('pj_employees.documents.store');
+    Route::delete('/documentos/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
 });
 
 Route::middleware(['can:is-admin'])->group(function () {

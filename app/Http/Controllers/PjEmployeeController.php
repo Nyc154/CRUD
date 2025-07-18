@@ -25,8 +25,8 @@ class PjEmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Prestador PJ cadastrado com sucesso!');
     }
 
-    public function edit(PjEmployee $pjEmployee)
-    {
+    public function edit(PjEmployee $pjEmployee){
+        $pjEmployee->load('documents');
         return view('employees.edit_pj', compact('pjEmployee'));
     }
 
@@ -48,6 +48,12 @@ class PjEmployeeController extends Controller
     }
 
     public function show(PjEmployee $pjEmployee){
+        $pjEmployee->load('documents');
         return view('employees.infos_pj', compact('pjEmployee'));
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Document::class, 'documentable');
     }
 }

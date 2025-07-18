@@ -28,7 +28,9 @@ class CltEmployeeController extends Controller
     public function edit(CltEmployee $cltEmployee)
     {
 
+        $cltEmployee->load('documents');
         return view('employees.edit_clt', compact('cltEmployee'));
+
     }
 
     public function update(Request $request, CltEmployee $cltEmployee)
@@ -49,6 +51,12 @@ class CltEmployeeController extends Controller
     }
 
     public function show(CltEmployee $cltEmployee){
+        $cltEmployee->load('documents');
         return view('employees.infos_clt', compact('cltEmployee'));
+    }
+
+    public function documents()
+    {
+        return $this->morphMany(Document::class, 'documentable');
     }
 }

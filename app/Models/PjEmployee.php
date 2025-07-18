@@ -11,4 +11,8 @@ class PjEmployee extends Model
         'razao_social', 'cnpj', 'email_contato', 'nome_responsavel',
         'descricao_servico', 'valor_mensal', 'data_inicio_contrato',
     ];
+
+    public function documents(){
+        return $this->morphMany(Document::class, 'documentable');
+    }
 }
