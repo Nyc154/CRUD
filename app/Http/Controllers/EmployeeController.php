@@ -16,13 +16,13 @@ class EmployeeController extends Controller
         return view('employees.create');
     }
 
-    // app/Http/Controllers/EmployeeController.php
+
 
     public function index(Request $request)
     {
         $search = $request->query('search');
 
-        // --- Busca de CLTs (sem filtro de status) ---
+
         $cltQuery = CltEmployee::select('id', 'nome_completo as nome', 'cpf as documento', 'created_at');
 
         if ($search) {
@@ -37,7 +37,7 @@ class EmployeeController extends Controller
             return $item;
         });
 
-        // --- Busca de PJs (sem filtro de status) ---
+
         $pjQuery = PjEmployee::select('id', 'razao_social as nome', 'cnpj as documento', 'created_at');
 
         if ($search) {
@@ -52,7 +52,7 @@ class EmployeeController extends Controller
             return $item;
         });
 
-        // --- Combina os resultados ---
+
         $colaboradores = $clt_employees->concat($pj_employees)->sortByDesc('created_at');
 
         return view('employees.index', compact('colaboradores'));
